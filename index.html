@@ -161,11 +161,13 @@
       padding: 0 16px;
       border: 1px solid rgba(255, 255, 255, .28);
       border-radius: 11px;
-      background: rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .13);
       color: rgba(255, 255, 255, .9);
       font: inherit;
       font-weight: 650;
       cursor: pointer;
+      -webkit-backdrop-filter: blur(2px) saturate(135%);
+      backdrop-filter: blur(2px) saturate(135%);
     }
     .reset-button {
       min-height: 50px;
@@ -178,15 +180,15 @@
     #reset-dialog {
       width: min(360px, calc(100% - 32px));
       padding: 0;
-      border: 1px solid rgba(255, 255, 255, .32);
-      border-radius: 18px;
-      background: rgba(16, 21, 34, .94);
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 16px;
+      background: rgba(16, 21, 34, .58);
       color: #fff;
-      box-shadow: 0 18px 56px rgba(0, 0, 0, .4);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .28);
+      -webkit-backdrop-filter: blur(2px) saturate(135%);
+      backdrop-filter: blur(2px) saturate(135%);
     }
-    #reset-dialog::backdrop { background: rgba(0, 0, 0, .56); }
+    #reset-dialog::backdrop { background: rgba(0, 0, 0, .42); }
     #reset-form { display: grid; gap: 14px; padding: 22px; }
     #reset-form h2 { margin: 0; font-size: 20px; }
     #reset-form p { margin: 0; color: rgba(255, 255, 255, .78); font-size: 14px; line-height: 1.45; }
@@ -194,19 +196,20 @@
     #reset-entry {
       width: 100%;
       min-height: 48px;
-      border: 1px solid rgba(255, 255, 255, .32);
+      border: 1px solid rgba(255, 255, 255, .28);
       border-radius: 10px;
-      background: rgba(255, 255, 255, .1);
+      background: rgba(255, 255, 255, .13);
       color: #fff;
       font: inherit;
       font-size: 22px;
       letter-spacing: .25em;
       text-align: center;
+      -webkit-backdrop-filter: blur(2px) saturate(135%);
+      backdrop-filter: blur(2px) saturate(135%);
     }
     #reset-entry:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     #reset-error { min-height: 18px; color: #ffc2b8 !important; }
     .reset-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .reset-actions .confirm-reset { border-color: rgba(255, 190, 180, .55); background: rgba(160, 62, 62, .35); }
 
     @media (max-width: 520px) {
       main { padding-top: 32px; }
