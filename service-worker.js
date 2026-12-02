@@ -1,7 +1,7 @@
 "use strict";
 
-const CACHE_NAME = "rememberer-static-v6";
-const APP_FILES = ["./", "./index.html", "./manifest.json", "./icon.png", "./tears2.png", "./fml.png"];
+const CACHE_NAME = "rememberer-static-v7";
+const APP_FILES = ["./", "./index.html", "./manifest.json", "./icon.png", "./apple-touch-icon.png", "./tears2.png", "./fml.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
