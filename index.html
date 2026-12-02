@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="The Rememberer">
+  <meta name="description" content="A simple daily eye drop log.">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <title>The Rememberer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #202a24;
+      background: #101522;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --accent-gradient: linear-gradient(
+        var(--title-gradient-angle, 115deg),
+        rgba(176, 240, 240, .98),
+        rgba(80, 112, 160, .98) 24%,
+        rgba(160, 144, 192, .98) 50%,
+        rgba(128, 96, 160, .98) 74%,
+        rgba(192, 240, 240, .98)
+      );
+      --accent-gradient-light: linear-gradient(
+        var(--title-gradient-angle, 115deg),
+        rgba(223, 249, 249, .98),
+        rgba(185, 198, 217, .98) 24%,
+        rgba(217, 211, 230, .98) 50%,
+        rgba(204, 191, 217, .98) 74%,
+        rgba(230, 249, 249, .98)
+      );
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background-image: linear-gradient(rgba(10, 12, 24, .48), rgba(10, 12, 24, .76)), url("./icon.png");
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-size: auto calc(100vh + 260px);
+      background-attachment: fixed;
+    }
+    main { width: min(100% - 32px, 480px); margin: 0 auto; padding: 48px 0; }
+    header { display: grid; justify-items: center; gap: 10px; margin-bottom: 28px; text-align: center; }
+    h1, #today-date {
+      margin: 0;
+      color: #fff;
+      background-image: var(--accent-gradient);
+      background-size: 240% 240%;
+      background-position: var(--title-gradient-x, 50%) var(--title-gradient-y, 50%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: .4px rgba(255, 255, 255, .36);
+      text-shadow: 0 0 14px rgba(80, 112, 160, .32), 0 0 22px rgba(128, 96, 160, .22), 0 2px 8px rgba(0, 0, 0, .4);
+      filter: brightness(1.35) saturate(1.2);
+    }
+    .accent-text {
+      display: inline-block;
+      color: #fff;
+      background-image: var(--accent-gradient-light);
+      background-size: 240% 240%;
+      background-position: var(--title-gradient-x, 50%) var(--title-gradient-y, 50%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: .4px rgba(255, 255, 255, .36);
+      text-shadow: 0 0 14px rgba(80, 112, 160, .32), 0 0 22px rgba(128, 96, 160, .22), 0 2px 8px rgba(0, 0, 0, .4);
+      filter: brightness(1.12) saturate(.85);
+    }
+    h1 {
+      font-size: clamp(37px, 11vw, 58px);
+      font-weight: 750;
+      letter-spacing: -.055em;
+      line-height: 1.05;
+    }
+    #today-date {
+      font-size: clamp(26px, 7.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .drop-list { display: grid; gap: 12px; }
+    .drop-card {
+      position: relative;
+      padding: 8px 18px 18px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .13);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .18);
+      -webkit-backdrop-filter: blur(2px) saturate(135%);
+      backdrop-filter: blur(2px) saturate(135%);
+    }
+    .drop-heading { position: absolute; top: 10px; right: 12px; z-index: 1; display: flex; justify-content: flex-end; }
+    .drop-count {
+      display: grid;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 10px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .04);
+      color: #fff;
+      font-size: 19px;
+      font-weight: 750;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(8px);
+    }
+    .log-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 140px;
+      padding: 0;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      cursor: pointer;
+      transition: transform .15s ease;
+    }
+    .log-button img { display: block; max-width: 100%; max-height: 180px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); transition: transform .15s ease; }
+    .log-button:hover img { transform: scale(1.025); }
+    .log-button:active img { transform: scale(.97); }
+    .log-button:focus-visible { outline: 3px solid #b8e3c4; outline-offset: 2px; }
+    .log-list { display: grid; gap: 0; margin: 12px 0 0; padding: 0; list-style: none; }
+    .log-list:empty { display: none; }
+    .log-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 2px;
+      border-top: 1px solid rgba(255, 255, 255, .2);
+      color: rgba(255, 255, 255, .94);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .log-list time {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(16, 21, 34, .2);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .log-order { min-width: 24px; color: rgba(255, 255, 255, .78); font-size: 13px; font-weight: 700; text-align: right; }
+    .notice { margin: 12px 0 0; color: #8a6253; font-size: 12px; }
+    .notice:empty { display: none; }
+    .reset-area { display: flex; justify-content: center; padding-top: 24px; }
+    .reset-button, .reset-actions button {
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .9);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .reset-button {
+      min-height: 50px;
+      padding: 0 22px;
+      border-color: rgba(255, 255, 255, .42);
+      background: rgba(255, 255, 255, .22);
+      font-size: 18px;
+    }
+    .reset-button:hover, .reset-actions button:hover { background: rgba(255, 255, 255, .2); }
+    #reset-dialog {
+      width: min(360px, calc(100% - 32px));
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 18px;
+      background: rgba(16, 21, 34, .94);
+      color: #fff;
+      box-shadow: 0 18px 56px rgba(0, 0, 0, .4);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    #reset-dialog::backdrop { background: rgba(0, 0, 0, .56); }
+    #reset-form { display: grid; gap: 14px; padding: 22px; }
+    #reset-form h2 { margin: 0; font-size: 20px; }
+    #reset-form p { margin: 0; color: rgba(255, 255, 255, .78); font-size: 14px; line-height: 1.45; }
+    #reset-code { justify-self: center; padding: 6px 12px; color: #fff; font-size: 32px; font-weight: 750; letter-spacing: .3em; }
+    #reset-entry {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      font: inherit;
+      font-size: 22px;
+      letter-spacing: .25em;
+      text-align: center;
+    }
+    #reset-entry:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    #reset-error { min-height: 18px; color: #ffc2b8 !important; }
+    .reset-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .reset-actions .confirm-reset { border-color: rgba(255, 190, 180, .55); background: rgba(160, 62, 62, .35); }
+
+    @media (max-width: 520px) {
+      main { padding-top: 32px; }
+    }
+    @media (max-width: 360px) {
+      h1 { font-size: 36px; }
+      #today-date { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>The Rememberer</h1>
+      <p id="today-date"></p>
+    </header>
+    <section class="drop-list" aria-label="Daily eye drop log">
+      <article class="drop-card">
+        <div class="drop-heading">
+          <span class="drop-count" id="artificialTears-count" aria-label="0 logged today"><span class="accent-text">0</span></span>
+        </div>
+        <button class="log-button" type="button" data-drop="artificialTears" aria-label="Log Artificial Tears now">
+          <img src="./tears2.png" alt="">
+        </button>
+        <ul class="log-list" id="artificialTears-log" aria-label="Artificial Tears times logged today" aria-live="polite"></ul>
+      </article>
+      <article class="drop-card">
+        <div class="drop-heading">
+          <span class="drop-count" id="fml-count" aria-label="0 logged today"><span class="accent-text">0</span></span>
+        </div>
+        <button class="log-button" type="button" data-drop="fml" aria-label="Log F.M.L. now">
+          <img src="./fml.png" alt="">
+        </button>
+        <ul class="log-list" id="fml-log" aria-label="F.M.L. times logged today" aria-live="polite"></ul>
+      </article>
+    </section>
+    <div class="reset-area">
+      <button class="reset-button" id="open-reset" type="button"><span class="accent-text">reset</span></button>
+    </div>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form id="reset-form">
+      <h2 id="reset-title">The Rememberer is merciful</h2>
+      <p>He will allow a reset for a query</p>
+      <output id="reset-code" aria-label="Four-digit confirmation code"></output>
+      <input id="reset-entry" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="Enter the four-digit code" required>
+      <p id="reset-error" role="status" aria-live="polite"></p>
+      <div class="reset-actions">
+        <button id="cancel-reset" type="button">Cancel</button>
+        <button class="confirm-reset" type="submit">Reset logs</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "rememberer.eye-drops.daily.v1";
+      const dateElement = document.getElementById("today-date");
+      const notice = document.getElementById("notice");
+      const resetDialog = document.getElementById("reset-dialog");
+      const resetForm = document.getElementById("reset-form");
+      const resetEntry = document.getElementById("reset-entry");
+      const resetCodeDisplay = document.getElementById("reset-code");
+      const resetError = document.getElementById("reset-error");
+      let resetCode = "";
+      let state = loadState();
+
+      function todayKey() {
+        const now = new Date();
+        return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+      }
+
+      function emptyDay(date = todayKey()) {
+        return { date, logs: { artificialTears: [], fml: [] } };
+      }
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (saved && saved.date === todayKey() && saved.logs) {
+            return {
+              date: saved.date,
+              logs: {
+                artificialTears: Array.isArray(saved.logs.artificialTears) ? saved.logs.artificialTears : [],
+                fml: Array.isArray(saved.logs.fml) ? saved.logs.fml : []
+              }
+            };
+          }
+        } catch (error) {
+          console.error("Could not load today's eye drop log:", error);
+          notice.textContent = "Could not load the saved log.";
+        }
+        return emptyDay();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
+        } catch (error) {
+          console.error("Could not save today's eye drop log:", error);
+          notice.textContent = "Could not save this log on your device.";
+          return false;
+        }
+      }
+
+      function createResetCode() {
+        const values = new Uint32Array(1);
+        if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === "function") {
+          globalThis.crypto.getRandomValues(values);
+          return String(values[0] % 10_000).padStart(4, "0");
+        }
+        return String(Math.floor(Math.random() * 10_000)).padStart(4, "0");
+      }
+
+      function formattedDate() {
+        const [year, month, day] = state.date.split("-").map(Number);
+        return new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" })
+          .format(new Date(year, month - 1, day));
+      }
+
+      function formattedTime(timestamp) {
+        return new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+          .format(new Date(timestamp));
+      }
+
+      function randomizeTitleGradient() {
+        const styles = document.documentElement.style;
+        styles.setProperty("--title-gradient-angle", `${Math.floor(Math.random() * 360)}deg`);
+        styles.setProperty("--title-gradient-x", `${Math.floor(Math.random() * 100)}%`);
+        styles.setProperty("--title-gradient-y", `${Math.floor(Math.random() * 100)}%`);
+      }
+
+      function render() {
+        dateElement.textContent = formattedDate();
+        for (const drop of ["artificialTears", "fml"]) {
+          const list = document.getElementById(`${drop}-log`);
+          const count = document.getElementById(`${drop}-count`);
+          count.querySelector(".accent-text").textContent = state.logs[drop].length;
+          count.setAttribute("aria-label", `${state.logs[drop].length} logged today`);
+          const orderedLogs = state.logs[drop]
+            .map((timestamp, index) => ({ timestamp, order: index + 1 }))
+            .reverse();
+          list.replaceChildren(...orderedLogs.map(({ timestamp, order }) => {
+            const item = document.createElement("li");
+            const time = document.createElement("time");
+            time.dateTime = timestamp;
+            time.textContent = formattedTime(timestamp);
+            const number = document.createElement("span");
+            number.className = "log-order";
+            number.textContent = order;
+            item.append(time, number);
+            return item;
+          }));
+        }
+      }
+
+      function resetIfNewDay() {
+        const date = todayKey();
+        if (state.date === date) return;
+        state = emptyDay(date);
+        saveState();
+        render();
+      }
+
+      document.querySelectorAll("[data-drop]").forEach(button => {
+        button.addEventListener("click", () => {
+          resetIfNewDay();
+          state.logs[button.dataset.drop].push(new Date().toISOString());
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("open-reset").addEventListener("click", () => {
+        resetCode = createResetCode();
+        resetCodeDisplay.textContent = resetCode;
+        resetEntry.value = "";
+        resetError.textContent = "";
+        resetDialog.showModal();
+        resetEntry.focus();
+      });
+
+      document.getElementById("cancel-reset").addEventListener("click", () => {
+        resetDialog.close();
+        resetCode = "";
+      });
+
+      resetForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (resetEntry.value !== resetCode) {
+          resetError.textContent = "That code does not match. Try again.";
+          resetEntry.value = "";
+          resetEntry.focus();
+          return;
+        }
+
+        const previousState = state;
+        state = emptyDay(todayKey());
+        if (!saveState()) {
+          state = previousState;
+          render();
+          return;
+        }
+        render();
+        resetDialog.close();
+        resetCode = "";
+        resetError.textContent = "";
+      });
+
+      window.addEventListener("focus", resetIfNewDay);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) resetIfNewDay();
+      });
+      window.setInterval(resetIfNewDay, 60_000);
+
+      randomizeTitleGradient();
+      render();
+
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(error => {
+            console.error("Could not register the offline app worker:", error);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

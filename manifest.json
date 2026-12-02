@@ -1,0 +1,15 @@
+{
+  "name": "The Rememberer",
+  "short_name": "The Rememberer",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101522",
+  "theme_color": "#101522",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "216x190",
+      "type": "image/png"
+    }
+  ]
+}
