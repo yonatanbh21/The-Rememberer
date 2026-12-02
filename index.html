@@ -206,6 +206,343 @@
     #reset-error { min-height: 18px; color: #ffc2b8 !important; }
     .reset-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
+    /* Reminders trigger & pills */
+    .reminders-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .13);
+      color: rgba(255, 255, 255, .92);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(4px) saturate(135%);
+      backdrop-filter: blur(4px) saturate(135%);
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .reminders-trigger:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .42); }
+    .reminders-trigger:focus-visible { outline: 2px solid #b8e3c4; outline-offset: 2px; }
+    .reminders-trigger svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .36);
+      flex-shrink: 0;
+    }
+    .status-dot.is-on {
+      background: #7ef0b4;
+      box-shadow: 0 0 8px rgba(126, 240, 180, .75);
+    }
+
+    /* In-app due reminder banners */
+    .reminder-banners { display: grid; gap: 10px; margin-bottom: 14px; }
+    .reminder-banners:empty { display: none; }
+    .reminder-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid rgba(176, 240, 240, .5);
+      border-radius: 14px;
+      background: rgba(16, 21, 34, .72);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .28), 0 0 18px rgba(176, 240, 240, .14);
+      -webkit-backdrop-filter: blur(8px) saturate(140%);
+      backdrop-filter: blur(8px) saturate(140%);
+    }
+    .reminder-banner-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .reminder-banner-icon { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35)); }
+    .reminder-banner-text { display: grid; gap: 2px; }
+    .reminder-banner-title { font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .reminder-banner-sub { font-size: 12px; color: rgba(255, 255, 255, .74); }
+    .reminder-banner-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .banner-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid rgba(255, 255, 255, .26);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .banner-btn:hover { background: rgba(255, 255, 255, .22); }
+    .banner-btn.is-primary {
+      border-color: rgba(176, 240, 240, .62);
+      background: rgba(176, 240, 240, .22);
+    }
+    .banner-btn.is-primary:hover { background: rgba(176, 240, 240, .32); }
+    .banner-btn.is-dismiss { min-width: 32px; padding: 0 8px; font-size: 15px; line-height: 1; }
+
+    /* Per-card next-reminder pill */
+    .drop-reminder {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 999px;
+      background: rgba(16, 21, 34, .28);
+      color: rgba(255, 255, 255, .88);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .drop-reminder[hidden] { display: none; }
+    .drop-reminder:hover { background: rgba(255, 255, 255, .18); }
+    .drop-reminder.is-due {
+      border-color: rgba(176, 240, 240, .68);
+      background: rgba(176, 240, 240, .2);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(176, 240, 240, .28);
+    }
+
+    /* Notification Settings dialog */
+    #settings-dialog {
+      color-scheme: dark;
+      width: min(440px, calc(100% - 24px));
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 16px;
+      background: rgba(16, 21, 34, .82);
+      color: #fff;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .42);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      backdrop-filter: blur(12px) saturate(140%);
+    }
+    #settings-dialog::backdrop { background: rgba(0, 0, 0, .52); }
+    #settings-form { display: grid; gap: 14px; padding: 18px; }
+    .settings-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .settings-header h2 { margin: 0; font-size: 19px; font-weight: 700; }
+    .icon-close {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .icon-close:hover { background: rgba(255, 255, 255, .18); }
+
+    .settings-section {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .07);
+    }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .setting-label { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 650; }
+    .setting-drop-icon { width: 24px; height: 24px; object-fit: contain; }
+    .setting-sub { margin: 0; color: rgba(255, 255, 255, .68); font-size: 12px; line-height: 1.4; }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 26px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .switch input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .switch-track {
+      width: 44px;
+      height: 26px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .14);
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+      transition: transform .18s ease;
+    }
+    .switch input:checked + .switch-track {
+      border-color: rgba(126, 240, 180, .75);
+      background: rgba(126, 240, 180, .42);
+    }
+    .switch input:checked + .switch-track::after { transform: translateX(18px); }
+    .switch input:focus-visible + .switch-track { outline: 2px solid #b8e3c4; outline-offset: 2px; }
+
+    /* Permission status & controls */
+    .perm-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .perm-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .08);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .perm-badge.is-granted { border-color: rgba(126, 240, 180, .55); color: #bdf7d6; background: rgba(126, 240, 180, .14); }
+    .perm-badge.is-default { border-color: rgba(245, 208, 120, .5); color: #fce3a4; background: rgba(245, 208, 120, .12); }
+    .perm-badge.is-denied { border-color: rgba(255, 168, 158, .55); color: #ffc2b8; background: rgba(255, 168, 158, .14); }
+    .perm-badge.is-unsupported { border-color: rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .68); }
+    .perm-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .small-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid rgba(255, 255, 255, .26);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .small-btn:hover { background: rgba(255, 255, 255, .22); }
+    .small-btn[hidden] { display: none; }
+    .settings-feedback { margin: 0; font-size: 12px; color: #bdf7d6; min-height: 16px; }
+    .settings-feedback.is-error { color: #ffc2b8; }
+    .settings-feedback:empty { display: none; }
+
+    /* Segmented mode tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 10px;
+      background: rgba(16, 21, 34, .35);
+    }
+    .mode-tab {
+      min-height: 32px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: rgba(255, 255, 255, .74);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-tab.is-active {
+      background: rgba(255, 255, 255, .18);
+      color: #fff;
+    }
+
+    .drop-schedule-body[hidden], .schedule-panel[hidden], .active-hours-inputs[hidden] { display: none; }
+    .drop-schedule-body { display: grid; gap: 10px; }
+    .interval-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+    .compact-input, .time-input, .select-input {
+      min-height: 34px;
+      padding: 0 9px;
+      border: 1px solid rgba(255, 255, 255, .26);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .11);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .compact-input { width: 64px; text-align: center; }
+    .select-input { padding-right: 24px; }
+    .select-input option { background: #101522; color: #fff; }
+    .time-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .time-chips:empty { display: none; }
+    .time-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      padding: 0 6px 0 10px;
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .12);
+      font-size: 12px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-chip button {
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .time-chip button:hover { background: rgba(255, 168, 158, .35); }
+    .add-time-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .active-hours-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+    .settings-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .settings-actions button {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .13);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .settings-actions button:hover { background: rgba(255, 255, 255, .22); }
+    .settings-actions .save-settings {
+      border-color: rgba(176, 240, 240, .55);
+      background: rgba(176, 240, 240, .24);
+    }
+    .settings-actions .save-settings:hover { background: rgba(176, 240, 240, .34); }
+
     @media (max-width: 520px) {
       main { padding-top: 32px; }
     }
@@ -215,9 +552,19 @@
   <main>
     <header>
       <h1>The Rememberer</h1>
+      <button class="reminders-trigger" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings-dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="status-dot" id="reminders-status-dot" aria-hidden="true"></span>
+        <span id="reminders-trigger-label">Reminders off</span>
+      </button>
     </header>
+    <section class="reminder-banners" id="reminder-banners" aria-label="Active drop reminders" aria-live="polite"></section>
     <section class="drop-list" aria-label="Daily eye drop log">
       <article class="drop-card">
+        <button class="drop-reminder" id="artificialTears-reminder" type="button" data-open-settings="artificialTears" hidden></button>
         <div class="drop-heading">
           <span class="drop-count" id="artificialTears-count" aria-label="0 logged today"><span class="accent-text">0</span></span>
         </div>
@@ -227,6 +574,7 @@
         <ul class="log-list" id="artificialTears-log" aria-label="Artificial Tears times logged today" aria-live="polite"></ul>
       </article>
       <article class="drop-card">
+        <button class="drop-reminder" id="fml-reminder" type="button" data-open-settings="fml" hidden></button>
         <div class="drop-heading">
           <span class="drop-count" id="fml-count" aria-label="0 logged today"><span class="accent-text">0</span></span>
         </div>
@@ -256,27 +604,366 @@
     </form>
   </dialog>
 
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" novalidate>
+      <div class="settings-header">
+        <h2 id="settings-title">Notification Settings</h2>
+        <button class="icon-close" id="close-settings" type="button" aria-label="Close notification settings">&times;</button>
+      </div>
+
+      <section class="settings-section" aria-label="General notification settings">
+        <div class="setting-row">
+          <label class="setting-label" for="setting-enabled">Enable reminders</label>
+          <label class="switch">
+            <input type="checkbox" id="setting-enabled">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <div class="perm-row">
+          <span class="perm-badge is-default" id="perm-status">Browser permission: Not asked</span>
+          <div class="perm-actions">
+            <button class="small-btn" id="request-permission" type="button">Allow notifications</button>
+            <button class="small-btn" id="test-notification" type="button">Test</button>
+          </div>
+        </div>
+        <p class="settings-feedback" id="settings-feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="settings-section" data-drop-settings="artificialTears" aria-label="Artificial Tears schedule">
+        <div class="setting-row">
+          <label class="setting-label" for="artificialTears-enabled">
+            <img class="setting-drop-icon" src="./tears2.png" alt="">
+            <span>Artificial Tears</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="artificialTears-enabled">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <div class="drop-schedule-body" id="artificialTears-schedule-body">
+          <div class="mode-tabs" role="tablist" aria-label="Artificial Tears schedule mode">
+            <button class="mode-tab" type="button" data-mode-tab="artificialTears" data-mode="interval" aria-selected="true">Interval</button>
+            <button class="mode-tab" type="button" data-mode-tab="artificialTears" data-mode="times" aria-selected="false">Fixed times</button>
+          </div>
+          <div class="schedule-panel" id="artificialTears-interval-panel">
+            <div class="interval-inputs">
+              <span>Every</span>
+              <input class="compact-input" id="artificialTears-hours" type="number" min="0" max="23" step="1" aria-label="Artificial Tears interval hours">
+              <span>h</span>
+              <input class="compact-input" id="artificialTears-minutes" type="number" min="0" max="59" step="1" aria-label="Artificial Tears interval minutes">
+              <span>m</span>
+            </div>
+            <p class="setting-sub">Repeats after your last logged drop today.</p>
+          </div>
+          <div class="schedule-panel" id="artificialTears-times-panel" hidden>
+            <div class="time-chips" id="artificialTears-times-list"></div>
+            <div class="add-time-row">
+              <input class="time-input" id="artificialTears-new-time" type="time" value="12:00" aria-label="Add Artificial Tears reminder time">
+              <button class="small-btn" type="button" data-add-time="artificialTears">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section" data-drop-settings="fml" aria-label="F.M.L. schedule">
+        <div class="setting-row">
+          <label class="setting-label" for="fml-enabled">
+            <img class="setting-drop-icon" src="./fml.png" alt="">
+            <span>F.M.L.</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="fml-enabled">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <div class="drop-schedule-body" id="fml-schedule-body">
+          <div class="mode-tabs" role="tablist" aria-label="F.M.L. schedule mode">
+            <button class="mode-tab" type="button" data-mode-tab="fml" data-mode="interval" aria-selected="true">Interval</button>
+            <button class="mode-tab" type="button" data-mode-tab="fml" data-mode="times" aria-selected="false">Fixed times</button>
+          </div>
+          <div class="schedule-panel" id="fml-interval-panel">
+            <div class="interval-inputs">
+              <span>Every</span>
+              <input class="compact-input" id="fml-hours" type="number" min="0" max="23" step="1" aria-label="F.M.L. interval hours">
+              <span>h</span>
+              <input class="compact-input" id="fml-minutes" type="number" min="0" max="59" step="1" aria-label="F.M.L. interval minutes">
+              <span>m</span>
+            </div>
+            <p class="setting-sub">Repeats after your last logged drop today.</p>
+          </div>
+          <div class="schedule-panel" id="fml-times-panel" hidden>
+            <div class="time-chips" id="fml-times-list"></div>
+            <div class="add-time-row">
+              <input class="time-input" id="fml-new-time" type="time" value="12:00" aria-label="Add F.M.L. reminder time">
+              <button class="small-btn" type="button" data-add-time="fml">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section" aria-label="Notification preferences">
+        <div class="setting-row">
+          <label class="setting-label" for="setting-active-hours">Active hours (interval reminders)</label>
+          <label class="switch">
+            <input type="checkbox" id="setting-active-hours">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <div class="active-hours-inputs" id="active-hours-inputs">
+          <span>From</span>
+          <input class="time-input" id="setting-active-start" type="time" aria-label="Active hours start">
+          <span>to</span>
+          <input class="time-input" id="setting-active-end" type="time" aria-label="Active hours end">
+        </div>
+        <div class="setting-row">
+          <label class="setting-label" for="setting-sound">Sound chime</label>
+          <label class="switch">
+            <input type="checkbox" id="setting-sound">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <label class="setting-label" for="setting-snooze">Snooze duration</label>
+          <select class="select-input" id="setting-snooze">
+            <option value="5">5 min</option>
+            <option value="10">10 min</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="60">60 min</option>
+          </select>
+        </div>
+      </section>
+
+      <p class="setting-sub">Browser reminders fire while this app or browser is open (or installed to your home screen).</p>
+
+      <div class="settings-actions">
+        <button id="cancel-settings" type="button">Cancel</button>
+        <button class="save-settings" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     (() => {
       "use strict";
 
       const STORAGE_KEY = "rememberer.eye-drops.daily.v1";
+      const SETTINGS_KEY = "rememberer.eye-drops.notifications.v1";
+      const RUNTIME_KEY = "rememberer.eye-drops.notif-runtime.v1";
+      const DROP_KEYS = ["artificialTears", "fml"];
+      const DROPS = {
+        artificialTears: { label: "Artificial Tears", icon: "./tears2.png" },
+        fml: { label: "F.M.L.", icon: "./fml.png" }
+      };
+
       const notice = document.getElementById("notice");
       const resetDialog = document.getElementById("reset-dialog");
       const resetForm = document.getElementById("reset-form");
       const resetEntry = document.getElementById("reset-entry");
       const resetCodeDisplay = document.getElementById("reset-code");
       const resetError = document.getElementById("reset-error");
+
+      const openSettingsBtn = document.getElementById("open-settings");
+      const triggerStatusDot = document.getElementById("reminders-status-dot");
+      const triggerLabel = document.getElementById("reminders-trigger-label");
+      const bannerContainer = document.getElementById("reminder-banners");
+      const settingsDialog = document.getElementById("settings-dialog");
+      const settingsForm = document.getElementById("settings-form");
+      const settingEnabled = document.getElementById("setting-enabled");
+      const permStatusEl = document.getElementById("perm-status");
+      const requestPermBtn = document.getElementById("request-permission");
+      const testNotifBtn = document.getElementById("test-notification");
+      const settingsFeedback = document.getElementById("settings-feedback");
+      const settingActiveHours = document.getElementById("setting-active-hours");
+      const activeHoursInputs = document.getElementById("active-hours-inputs");
+      const settingActiveStart = document.getElementById("setting-active-start");
+      const settingActiveEnd = document.getElementById("setting-active-end");
+      const settingSound = document.getElementById("setting-sound");
+      const settingSnooze = document.getElementById("setting-snooze");
+
       let resetCode = "";
       let state = loadState();
+      let settings = loadSettings();
+      let runtime = loadRuntime();
+      let draftSettings = null;
+      let nextTickTimer = null;
 
-      function todayKey() {
-        const now = new Date();
-        return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+      function todayKey(dateObj = new Date()) {
+        return [
+          dateObj.getFullYear(),
+          String(dateObj.getMonth() + 1).padStart(2, "0"),
+          String(dateObj.getDate()).padStart(2, "0")
+        ].join("-");
       }
 
       function emptyDay(date = todayKey()) {
         return { date, logs: { artificialTears: [], fml: [] } };
+      }
+
+      function isValidHHMM(value) {
+        return typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+      }
+
+      function normalizeTimes(list, fallback) {
+        if (!Array.isArray(list)) return [...fallback];
+        const unique = Array.from(new Set(list.filter(isValidHHMM))).sort();
+        return unique;
+      }
+
+      function defaultSettings() {
+        return {
+          enabled: false,
+          sound: true,
+          snoozeMinutes: 15,
+          activeHoursEnabled: true,
+          activeStart: "08:00",
+          activeEnd: "22:00",
+          drops: {
+            artificialTears: {
+              enabled: true,
+              mode: "interval",
+              intervalMinutes: 120,
+              times: ["09:00", "13:00", "17:00", "21:00"]
+            },
+            fml: {
+              enabled: true,
+              mode: "interval",
+              intervalMinutes: 360,
+              times: ["09:00", "15:00", "21:00"]
+            }
+          }
+        };
+      }
+
+      function cloneSettings(src) {
+        return {
+          enabled: Boolean(src.enabled),
+          sound: Boolean(src.sound),
+          snoozeMinutes: Number(src.snoozeMinutes) || 15,
+          activeHoursEnabled: Boolean(src.activeHoursEnabled),
+          activeStart: isValidHHMM(src.activeStart) ? src.activeStart : "08:00",
+          activeEnd: isValidHHMM(src.activeEnd) ? src.activeEnd : "22:00",
+          drops: {
+            artificialTears: {
+              enabled: Boolean(src.drops.artificialTears.enabled),
+              mode: src.drops.artificialTears.mode === "times" ? "times" : "interval",
+              intervalMinutes: Math.max(1, Number(src.drops.artificialTears.intervalMinutes) || 120),
+              times: [...src.drops.artificialTears.times]
+            },
+            fml: {
+              enabled: Boolean(src.drops.fml.enabled),
+              mode: src.drops.fml.mode === "times" ? "times" : "interval",
+              intervalMinutes: Math.max(1, Number(src.drops.fml.intervalMinutes) || 360),
+              times: [...src.drops.fml.times]
+            }
+          }
+        };
+      }
+
+      function loadSettings() {
+        const defaults = defaultSettings();
+        try {
+          const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+          if (!saved || typeof saved !== "object") return defaults;
+          const merged = cloneSettings(defaults);
+          merged.enabled = Boolean(saved.enabled);
+          merged.sound = saved.sound !== undefined ? Boolean(saved.sound) : defaults.sound;
+          const snooze = Number(saved.snoozeMinutes);
+          if ([5, 10, 15, 30, 60].includes(snooze)) merged.snoozeMinutes = snooze;
+          merged.activeHoursEnabled = saved.activeHoursEnabled !== undefined
+            ? Boolean(saved.activeHoursEnabled)
+            : defaults.activeHoursEnabled;
+          if (isValidHHMM(saved.activeStart)) merged.activeStart = saved.activeStart;
+          if (isValidHHMM(saved.activeEnd)) merged.activeEnd = saved.activeEnd;
+
+          if (saved.drops && typeof saved.drops === "object") {
+            for (const dropKey of DROP_KEYS) {
+              const savedDrop = saved.drops[dropKey];
+              if (!savedDrop || typeof savedDrop !== "object") continue;
+              const defDrop = defaults.drops[dropKey];
+              merged.drops[dropKey] = {
+                enabled: savedDrop.enabled !== undefined ? Boolean(savedDrop.enabled) : defDrop.enabled,
+                mode: savedDrop.mode === "times" ? "times" : "interval",
+                intervalMinutes: Math.max(1, Math.min(1439, Math.round(Number(savedDrop.intervalMinutes) || defDrop.intervalMinutes))),
+                times: normalizeTimes(savedDrop.times, defDrop.times)
+              };
+            }
+          }
+          return merged;
+        } catch (error) {
+          console.error("Could not load notification settings:", error);
+          return defaults;
+        }
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+          return true;
+        } catch (error) {
+          console.error("Could not save notification settings:", error);
+          notice.textContent = "Could not save notification settings on your device.";
+          return false;
+        }
+      }
+
+      function emptyDropRuntime() {
+        return {
+          anchorMs: null,
+          snoozeUntil: null,
+          lastNotifiedSlot: null,
+          dismissedSlot: null,
+          activeAlert: null
+        };
+      }
+
+      function emptyRuntime(date = todayKey()) {
+        return {
+          date,
+          drops: {
+            artificialTears: emptyDropRuntime(),
+            fml: emptyDropRuntime()
+          }
+        };
+      }
+
+      function sanitizeDropRuntime(savedDrop) {
+        const base = emptyDropRuntime();
+        if (!savedDrop || typeof savedDrop !== "object") return base;
+        base.anchorMs = typeof savedDrop.anchorMs === "number" ? savedDrop.anchorMs : null;
+        base.snoozeUntil = typeof savedDrop.snoozeUntil === "number" ? savedDrop.snoozeUntil : null;
+        base.lastNotifiedSlot = typeof savedDrop.lastNotifiedSlot === "string" ? savedDrop.lastNotifiedSlot : null;
+        base.dismissedSlot = typeof savedDrop.dismissedSlot === "string" ? savedDrop.dismissedSlot : null;
+        if (savedDrop.activeAlert && typeof savedDrop.activeAlert.slotId === "string" && typeof savedDrop.activeAlert.dueAt === "number") {
+          base.activeAlert = { slotId: savedDrop.activeAlert.slotId, dueAt: savedDrop.activeAlert.dueAt };
+        }
+        return base;
+      }
+
+      function loadRuntime() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(RUNTIME_KEY) || "null");
+          if (saved && saved.date === todayKey() && saved.drops) {
+            return {
+              date: saved.date,
+              drops: {
+                artificialTears: sanitizeDropRuntime(saved.drops.artificialTears),
+                fml: sanitizeDropRuntime(saved.drops.fml)
+              }
+            };
+          }
+        } catch (error) {
+          console.error("Could not load notification runtime:", error);
+        }
+        return emptyRuntime();
+      }
+
+      function saveRuntime() {
+        try {
+          localStorage.setItem(RUNTIME_KEY, JSON.stringify(runtime));
+        } catch (error) {
+          console.error("Could not save notification runtime:", error);
+        }
       }
 
       function loadState() {
@@ -330,8 +1017,198 @@
         styles.setProperty("--title-gradient-y", `${Math.floor(Math.random() * 100)}%`);
       }
 
+      function parseHHMM(str) {
+        const [h, m] = str.split(":").map(Number);
+        return { h, m };
+      }
+
+      function dateAtHHMM(baseDate, str) {
+        const { h, m } = parseHHMM(str);
+        const dt = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), h, m, 0, 0);
+        return dt.getTime();
+      }
+
+      function clampToActiveHours(tsMs) {
+        if (!settings.activeHoursEnabled) return tsMs;
+        const base = new Date(tsMs);
+        const startMs = dateAtHHMM(base, settings.activeStart);
+        const endMs = dateAtHHMM(base, settings.activeEnd);
+        if (startMs < endMs) {
+          if (tsMs < startMs) return startMs;
+          if (tsMs > endMs) {
+            const nextDay = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
+            return dateAtHHMM(nextDay, settings.activeStart);
+          }
+          return tsMs;
+        }
+        if (startMs > endMs) {
+          if (tsMs > endMs && tsMs < startMs) return startMs;
+          return tsMs;
+        }
+        return tsMs;
+      }
+
+      function computeNextDue(dropKey, nowMs = Date.now()) {
+        if (!settings.enabled || !settings.drops[dropKey].enabled) return null;
+        const dropCfg = settings.drops[dropKey];
+        const rt = runtime.drops[dropKey];
+
+        if (typeof rt.snoozeUntil === "number") {
+          return { dueAt: rt.snoozeUntil, slotId: `snooze:${rt.snoozeUntil}`, isSnoozed: true };
+        }
+
+        if (dropCfg.mode === "interval") {
+          const intervalMs = Math.max(1, Number(dropCfg.intervalMinutes) || 60) * 60_000;
+          const logs = state.logs[dropKey];
+          if (logs.length > 0) {
+            const lastLog = logs[logs.length - 1];
+            const rawDue = Date.parse(lastLog) + intervalMs;
+            const dueAt = clampToActiveHours(rawDue);
+            return { dueAt, slotId: `interval:${lastLog}:${intervalMs}`, isSnoozed: false };
+          }
+
+          if (rt.anchorMs) {
+            const dueAt = clampToActiveHours(rt.anchorMs + intervalMs);
+            return { dueAt, slotId: `anchor:${rt.anchorMs}:${intervalMs}`, isSnoozed: false };
+          }
+
+          if (settings.activeHoursEnabled) {
+            const nowDate = new Date(nowMs);
+            const todayStart = dateAtHHMM(nowDate, settings.activeStart);
+            const todayEnd = dateAtHHMM(nowDate, settings.activeEnd);
+            if (todayStart < todayEnd && nowMs > todayEnd) {
+              const tomorrow = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() + 1);
+              return {
+                dueAt: dateAtHHMM(tomorrow, settings.activeStart),
+                slotId: `first:${todayKey(tomorrow)}`,
+                isSnoozed: false
+              };
+            }
+            return { dueAt: todayStart, slotId: `first:${todayKey(nowDate)}`, isSnoozed: false };
+          }
+
+          rt.anchorMs = nowMs;
+          saveRuntime();
+          return {
+            dueAt: nowMs + intervalMs,
+            slotId: `anchor:${nowMs}:${intervalMs}`,
+            isSnoozed: false
+          };
+        }
+
+        const times = normalizeTimes(dropCfg.times, []);
+        if (times.length === 0) return null;
+
+        const nowDate = new Date(nowMs);
+        const dayStr = todayKey(nowDate);
+        const logTimesMs = state.logs[dropKey].map(ts => Date.parse(ts)).filter(Number.isFinite);
+        const anchorLimit = rt.anchorMs || 0;
+
+        let latestDuePast = null;
+        for (const hhmm of times) {
+          const slotMs = dateAtHHMM(nowDate, hhmm);
+          const slotId = `time:${dayStr}:${hhmm}`;
+          if (slotMs <= nowMs) {
+            const loggedNearSlot = logTimesMs.some(logMs => logMs >= slotMs - 15 * 60_000);
+            if (slotMs >= anchorLimit && !loggedNearSlot && rt.dismissedSlot !== slotId) {
+              latestDuePast = { dueAt: slotMs, slotId, isSnoozed: false };
+            }
+          }
+        }
+        if (latestDuePast) return latestDuePast;
+
+        for (const hhmm of times) {
+          const slotMs = dateAtHHMM(nowDate, hhmm);
+          const slotId = `time:${dayStr}:${hhmm}`;
+          if (slotMs > nowMs && rt.dismissedSlot !== slotId) {
+            return { dueAt: slotMs, slotId, isSnoozed: false };
+          }
+        }
+
+        const tomorrow = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() + 1);
+        const tomorrowStr = todayKey(tomorrow);
+        return {
+          dueAt: dateAtHHMM(tomorrow, times[0]),
+          slotId: `time:${tomorrowStr}:${times[0]}`,
+          isSnoozed: false
+        };
+      }
+
+      function playChime() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        try {
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          const notes = [587.33, 880];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.38);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.4);
+          });
+          window.setTimeout(() => {
+            if (typeof ctx.close === "function") ctx.close().catch(() => {});
+          }, 1000);
+        } catch (error) {
+          console.debug("Audio chime skipped:", error);
+        }
+      }
+
+      async function sendSystemNotification(title, body, options = {}) {
+        if (!("Notification" in window) || Notification.permission !== "granted") {
+          return false;
+        }
+        const payload = {
+          body,
+          icon: options.icon || "./apple-touch-icon-v2.png",
+          badge: "./apple-touch-icon-v2.png",
+          tag: options.tag || "rememberer-drop",
+          renotify: true,
+          data: options.data || {}
+        };
+        if (Array.isArray(options.actions) && options.actions.length > 0) {
+          payload.actions = options.actions;
+        }
+
+        try {
+          if ("serviceWorker" in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg && typeof reg.showNotification === "function") {
+              await reg.showNotification(title, payload);
+              return true;
+            }
+          }
+        } catch (error) {
+          console.debug("SW notification fallback to Window Notification:", error);
+        }
+
+        try {
+          const notif = new Notification(title, {
+            body: payload.body,
+            icon: payload.icon,
+            tag: payload.tag
+          });
+          notif.onclick = () => {
+            window.focus();
+            notif.close();
+          };
+          return true;
+        } catch (error) {
+          console.error("Failed to show notification:", error);
+          return false;
+        }
+      }
+
       function render() {
-        for (const drop of ["artificialTears", "fml"]) {
+        for (const drop of DROP_KEYS) {
           const list = document.getElementById(`${drop}-log`);
           const count = document.getElementById(`${drop}-count`);
           count.querySelector(".accent-text").textContent = state.logs[drop].length;
@@ -353,20 +1230,455 @@
         }
       }
 
+      function renderReminders() {
+        const nowMs = Date.now();
+        const activeDropsCount = DROP_KEYS.filter(key => settings.drops[key].enabled).length;
+        const isOn = settings.enabled && activeDropsCount > 0;
+        triggerStatusDot.classList.toggle("is-on", isOn);
+        triggerLabel.textContent = isOn ? "Reminders on" : "Reminders off";
+
+        const banners = [];
+        for (const dropKey of DROP_KEYS) {
+          const pill = document.getElementById(`${dropKey}-reminder`);
+          const rt = runtime.drops[dropKey];
+          const next = computeNextDue(dropKey, nowMs);
+
+          if (!next) {
+            pill.hidden = true;
+            pill.classList.remove("is-due");
+            pill.textContent = "";
+          } else {
+            pill.hidden = false;
+            const isDue = Boolean(rt.activeAlert) || next.dueAt <= nowMs;
+            pill.classList.toggle("is-due", isDue);
+            if (isDue) {
+              pill.textContent = "Due now";
+            } else if (next.isSnoozed) {
+              pill.textContent = `Snoozed ${formattedTime(next.dueAt)}`;
+            } else if (todayKey(new Date(next.dueAt)) !== todayKey(new Date(nowMs))) {
+              pill.textContent = `Tomorrow ${formattedTime(next.dueAt)}`;
+            } else {
+              pill.textContent = `Next ${formattedTime(next.dueAt)}`;
+            }
+          }
+
+          if (settings.enabled && settings.drops[dropKey].enabled && rt.activeAlert) {
+            const meta = DROPS[dropKey];
+            const card = document.createElement("article");
+            card.className = "reminder-banner";
+
+            const info = document.createElement("div");
+            info.className = "reminder-banner-info";
+            const img = document.createElement("img");
+            img.className = "reminder-banner-icon";
+            img.src = meta.icon;
+            img.alt = "";
+            const textWrap = document.createElement("div");
+            textWrap.className = "reminder-banner-text";
+            const title = document.createElement("div");
+            title.className = "reminder-banner-title";
+            title.textContent = `Time for ${meta.label}`;
+            const sub = document.createElement("div");
+            sub.className = "reminder-banner-sub";
+            sub.textContent = `Scheduled for ${formattedTime(rt.activeAlert.dueAt)}`;
+            textWrap.append(title, sub);
+            info.append(img, textWrap);
+
+            const actions = document.createElement("div");
+            actions.className = "reminder-banner-actions";
+
+            const logBtn = document.createElement("button");
+            logBtn.type = "button";
+            logBtn.className = "banner-btn is-primary";
+            logBtn.textContent = "Log now";
+            logBtn.addEventListener("click", () => logDrop(dropKey));
+
+            const snoozeBtn = document.createElement("button");
+            snoozeBtn.type = "button";
+            snoozeBtn.className = "banner-btn";
+            snoozeBtn.textContent = `Snooze ${settings.snoozeMinutes}m`;
+            snoozeBtn.addEventListener("click", () => snoozeDrop(dropKey));
+
+            const dismissBtn = document.createElement("button");
+            dismissBtn.type = "button";
+            dismissBtn.className = "banner-btn is-dismiss";
+            dismissBtn.setAttribute("aria-label", `Dismiss ${meta.label} reminder`);
+            dismissBtn.textContent = "\u00d7";
+            dismissBtn.addEventListener("click", () => dismissAlert(dropKey));
+
+            actions.append(logBtn, snoozeBtn, dismissBtn);
+            card.append(info, actions);
+            banners.push(card);
+          }
+        }
+        bannerContainer.replaceChildren(...banners);
+      }
+
+      function scheduleNextTick() {
+        if (nextTickTimer !== null) {
+          window.clearTimeout(nextTickTimer);
+          nextTickTimer = null;
+        }
+        if (!settings.enabled) return;
+
+        const nowMs = Date.now();
+        let soonest = 60_000;
+        for (const dropKey of DROP_KEYS) {
+          const next = computeNextDue(dropKey, nowMs);
+          if (!next) continue;
+          const delta = next.dueAt - nowMs;
+          if (delta > 0 && delta < soonest) {
+            soonest = delta + 150;
+          }
+        }
+        nextTickTimer = window.setTimeout(checkReminders, Math.max(500, Math.min(60_000, soonest)));
+      }
+
+      function checkReminders() {
+        resetIfNewDay();
+        const nowMs = Date.now();
+        let runtimeChanged = false;
+        let shouldChime = false;
+
+        if (settings.enabled) {
+          for (const dropKey of DROP_KEYS) {
+            if (!settings.drops[dropKey].enabled) continue;
+            const rt = runtime.drops[dropKey];
+            const next = computeNextDue(dropKey, nowMs);
+
+            if (next && next.dueAt <= nowMs && rt.dismissedSlot !== next.slotId) {
+              if (!rt.activeAlert || rt.activeAlert.slotId !== next.slotId) {
+                rt.activeAlert = { slotId: next.slotId, dueAt: next.dueAt };
+                runtimeChanged = true;
+              }
+              if (rt.lastNotifiedSlot !== next.slotId) {
+                rt.lastNotifiedSlot = next.slotId;
+                rt.snoozeUntil = null;
+                runtimeChanged = true;
+                shouldChime = settings.sound;
+                const meta = DROPS[dropKey];
+                sendSystemNotification(`Time for ${meta.label}`, `Tap to log your ${meta.label} drop.`, {
+                  icon: meta.icon,
+                  tag: `rememberer-${dropKey}`,
+                  data: { drop: dropKey, snoozeMinutes: settings.snoozeMinutes },
+                  actions: [
+                    { action: "log", title: "Log now" },
+                    { action: "snooze", title: `Snooze ${settings.snoozeMinutes}m` }
+                  ]
+                });
+              }
+            }
+          }
+        }
+
+        if (runtimeChanged) saveRuntime();
+        if (shouldChime) playChime();
+        renderReminders();
+        scheduleNextTick();
+      }
+
+      function logDrop(dropKey) {
+        if (!DROPS[dropKey]) return;
+        resetIfNewDay();
+        state.logs[dropKey].push(new Date().toISOString());
+        const rt = runtime.drops[dropKey];
+        rt.activeAlert = null;
+        rt.snoozeUntil = null;
+        rt.dismissedSlot = null;
+        rt.lastNotifiedSlot = null;
+        rt.anchorMs = null;
+        saveState();
+        saveRuntime();
+        render();
+        checkReminders();
+      }
+
+      function snoozeDrop(dropKey, minutes = settings.snoozeMinutes) {
+        if (!DROPS[dropKey]) return;
+        const mins = Math.max(1, Number(minutes) || settings.snoozeMinutes);
+        const rt = runtime.drops[dropKey];
+        rt.snoozeUntil = Date.now() + mins * 60_000;
+        rt.activeAlert = null;
+        saveRuntime();
+        renderReminders();
+        scheduleNextTick();
+      }
+
+      function dismissAlert(dropKey) {
+        if (!DROPS[dropKey]) return;
+        const rt = runtime.drops[dropKey];
+        if (rt.activeAlert) {
+          rt.dismissedSlot = rt.activeAlert.slotId;
+        }
+        rt.activeAlert = null;
+        rt.snoozeUntil = null;
+        saveRuntime();
+        renderReminders();
+        scheduleNextTick();
+      }
+
       function resetIfNewDay() {
         const date = todayKey();
         if (state.date === date) return;
         state = emptyDay(date);
+        runtime = emptyRuntime(date);
         saveState();
+        saveRuntime();
         render();
+        renderReminders();
       }
+
+      /* --- Notification Settings Dialog Logic --- */
+      function setFeedback(text, isError = false) {
+        settingsFeedback.textContent = text;
+        settingsFeedback.classList.toggle("is-error", isError);
+      }
+
+      function updatePermissionUI() {
+        if (!("Notification" in window)) {
+          permStatusEl.textContent = "Browser notifications unavailable";
+          permStatusEl.className = "perm-badge is-unsupported";
+          requestPermBtn.hidden = true;
+          return;
+        }
+        const perm = Notification.permission;
+        if (perm === "granted") {
+          permStatusEl.textContent = "Browser permission: Allowed";
+          permStatusEl.className = "perm-badge is-granted";
+          requestPermBtn.hidden = true;
+        } else if (perm === "denied") {
+          permStatusEl.textContent = "Browser permission: Blocked";
+          permStatusEl.className = "perm-badge is-denied";
+          requestPermBtn.hidden = true;
+        } else {
+          permStatusEl.textContent = "Browser permission: Not asked";
+          permStatusEl.className = "perm-badge is-default";
+          requestPermBtn.hidden = false;
+        }
+      }
+
+      async function requestNotificationPermission() {
+        if (!("Notification" in window)) {
+          updatePermissionUI();
+          return "unsupported";
+        }
+        try {
+          const result = await Notification.requestPermission();
+          updatePermissionUI();
+          if (result === "granted") {
+            setFeedback("Browser notifications enabled.");
+          } else if (result === "denied") {
+            setFeedback("Browser blocked notifications. In-app reminders will still appear.", true);
+          }
+          return result;
+        } catch (error) {
+          console.error("Permission request failed:", error);
+          updatePermissionUI();
+          return Notification.permission;
+        }
+      }
+
+      function renderTimeChips(dropKey) {
+        const container = document.getElementById(`${dropKey}-times-list`);
+        const times = draftSettings.drops[dropKey].times;
+        container.replaceChildren(...times.map(hhmm => {
+          const chip = document.createElement("span");
+          chip.className = "time-chip";
+          const label = document.createElement("span");
+          label.textContent = hhmm;
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.setAttribute("aria-label", `Remove ${hhmm}`);
+          removeBtn.textContent = "\u00d7";
+          removeBtn.addEventListener("click", () => {
+            draftSettings.drops[dropKey].times = draftSettings.drops[dropKey].times.filter(t => t !== hhmm);
+            renderTimeChips(dropKey);
+          });
+          chip.append(label, removeBtn);
+          return chip;
+        }));
+      }
+
+      function syncDropModeUI(dropKey) {
+        const dropDraft = draftSettings.drops[dropKey];
+        const enabledInput = document.getElementById(`${dropKey}-enabled`);
+        const body = document.getElementById(`${dropKey}-schedule-body`);
+        const intervalPanel = document.getElementById(`${dropKey}-interval-panel`);
+        const timesPanel = document.getElementById(`${dropKey}-times-panel`);
+
+        body.hidden = !enabledInput.checked;
+        intervalPanel.hidden = dropDraft.mode !== "interval";
+        timesPanel.hidden = dropDraft.mode !== "times";
+
+        document.querySelectorAll(`[data-mode-tab="${dropKey}"]`).forEach(tab => {
+          const active = tab.dataset.mode === dropDraft.mode;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      function openSettingsDialog() {
+        draftSettings = cloneSettings(settings);
+        setFeedback("");
+        settingEnabled.checked = draftSettings.enabled;
+        settingActiveHours.checked = draftSettings.activeHoursEnabled;
+        activeHoursInputs.hidden = !draftSettings.activeHoursEnabled;
+        settingActiveStart.value = draftSettings.activeStart;
+        settingActiveEnd.value = draftSettings.activeEnd;
+        settingSound.checked = draftSettings.sound;
+        settingSnooze.value = String(draftSettings.snoozeMinutes);
+
+        for (const dropKey of DROP_KEYS) {
+          const d = draftSettings.drops[dropKey];
+          document.getElementById(`${dropKey}-enabled`).checked = d.enabled;
+          document.getElementById(`${dropKey}-hours`).value = Math.floor(d.intervalMinutes / 60);
+          document.getElementById(`${dropKey}-minutes`).value = d.intervalMinutes % 60;
+          renderTimeChips(dropKey);
+          syncDropModeUI(dropKey);
+        }
+
+        updatePermissionUI();
+        settingsDialog.showModal();
+      }
+
+      openSettingsBtn.addEventListener("click", openSettingsDialog);
+      document.querySelectorAll("[data-open-settings]").forEach(btn => {
+        btn.addEventListener("click", openSettingsDialog);
+      });
+
+      document.getElementById("close-settings").addEventListener("click", () => settingsDialog.close());
+      document.getElementById("cancel-settings").addEventListener("click", () => settingsDialog.close());
+
+      settingEnabled.addEventListener("change", () => {
+        if (settingEnabled.checked && "Notification" in window && Notification.permission === "default") {
+          requestNotificationPermission();
+        }
+      });
+
+      settingActiveHours.addEventListener("change", () => {
+        activeHoursInputs.hidden = !settingActiveHours.checked;
+      });
+
+      requestPermBtn.addEventListener("click", () => {
+        requestNotificationPermission();
+      });
+
+      testNotifBtn.addEventListener("click", async () => {
+        setFeedback("");
+        if (settingSound.checked) playChime();
+
+        if (!("Notification" in window)) {
+          setFeedback("Browser notifications are unavailable here; sound & in-app banners work.", true);
+          return;
+        }
+        let perm = Notification.permission;
+        if (perm === "default") {
+          perm = await requestNotificationPermission();
+        }
+        if (perm === "granted") {
+          const sent = await sendSystemNotification(
+            "The Rememberer",
+            "Test reminder: notifications are ready.",
+            { tag: "rememberer-test" }
+          );
+          setFeedback(sent ? "Test notification sent." : "Could not display system notification.", !sent);
+        } else {
+          setFeedback("Permission not granted. In-app banners and chime are active.", true);
+        }
+      });
+
+      for (const dropKey of DROP_KEYS) {
+        document.getElementById(`${dropKey}-enabled`).addEventListener("change", e => {
+          draftSettings.drops[dropKey].enabled = e.target.checked;
+          syncDropModeUI(dropKey);
+        });
+
+        document.querySelectorAll(`[data-mode-tab="${dropKey}"]`).forEach(tab => {
+          tab.addEventListener("click", () => {
+            draftSettings.drops[dropKey].mode = tab.dataset.mode;
+            syncDropModeUI(dropKey);
+          });
+        });
+
+        document.querySelector(`[data-add-time="${dropKey}"]`).addEventListener("click", () => {
+          const input = document.getElementById(`${dropKey}-new-time`);
+          if (!isValidHHMM(input.value)) {
+            setFeedback("Pick a valid time to add.", true);
+            return;
+          }
+          draftSettings.drops[dropKey].times = normalizeTimes([...draftSettings.drops[dropKey].times, input.value], []);
+          setFeedback("");
+          renderTimeChips(dropKey);
+        });
+      }
+
+      settingsForm.addEventListener("submit", event => {
+        event.preventDefault();
+        setFeedback("");
+
+        const next = cloneSettings(draftSettings);
+        next.enabled = settingEnabled.checked;
+        next.activeHoursEnabled = settingActiveHours.checked;
+        next.activeStart = isValidHHMM(settingActiveStart.value) ? settingActiveStart.value : "08:00";
+        next.activeEnd = isValidHHMM(settingActiveEnd.value) ? settingActiveEnd.value : "22:00";
+        next.sound = settingSound.checked;
+        next.snoozeMinutes = Number(settingSnooze.value) || 15;
+
+        for (const dropKey of DROP_KEYS) {
+          const dropLabel = DROPS[dropKey].label;
+          const d = next.drops[dropKey];
+          d.enabled = document.getElementById(`${dropKey}-enabled`).checked;
+          const hours = Math.max(0, Math.min(23, Math.trunc(Number(document.getElementById(`${dropKey}-hours`).value) || 0)));
+          const mins = Math.max(0, Math.min(59, Math.trunc(Number(document.getElementById(`${dropKey}-minutes`).value) || 0)));
+          const totalMinutes = hours * 60 + mins;
+
+          if (d.enabled && d.mode === "interval" && totalMinutes < 1) {
+            setFeedback(`${dropLabel} interval must be at least 1 minute.`, true);
+            return;
+          }
+          d.intervalMinutes = Math.max(1, totalMinutes || 60);
+
+          if (d.enabled && d.mode === "times" && d.times.length === 0) {
+            setFeedback(`Add at least one fixed time for ${dropLabel}.`, true);
+            return;
+          }
+        }
+
+        const prev = settings;
+        const nowMs = Date.now();
+        for (const dropKey of DROP_KEYS) {
+          const prevDrop = prev.drops[dropKey];
+          const nextDrop = next.drops[dropKey];
+          const wasActive = prev.enabled && prevDrop.enabled;
+          const isNowActive = next.enabled && nextDrop.enabled;
+          const scheduleChanged =
+            prevDrop.mode !== nextDrop.mode ||
+            prevDrop.intervalMinutes !== nextDrop.intervalMinutes ||
+            JSON.stringify(prevDrop.times) !== JSON.stringify(nextDrop.times);
+
+          if (!isNowActive) {
+            runtime.drops[dropKey] = emptyDropRuntime();
+          } else if (!wasActive || scheduleChanged) {
+            runtime.drops[dropKey] = {
+              anchorMs: nowMs,
+              snoozeUntil: null,
+              lastNotifiedSlot: null,
+              dismissedSlot: null,
+              activeAlert: null
+            };
+          }
+        }
+
+        settings = next;
+        saveSettings();
+        saveRuntime();
+        settingsDialog.close();
+        checkReminders();
+      });
 
       document.querySelectorAll("[data-drop]").forEach(button => {
         button.addEventListener("click", () => {
-          resetIfNewDay();
-          state.logs[button.dataset.drop].push(new Date().toISOString());
-          saveState();
-          render();
+          logDrop(button.dataset.drop);
         });
       });
 
@@ -400,20 +1712,67 @@
           render();
           return;
         }
+        const nowMs = Date.now();
+        runtime = emptyRuntime(state.date);
+        if (settings.enabled) {
+          for (const dropKey of DROP_KEYS) {
+            if (settings.drops[dropKey].enabled) {
+              runtime.drops[dropKey].anchorMs = nowMs;
+            }
+          }
+        }
+        saveRuntime();
         render();
+        checkReminders();
         resetDialog.close();
         resetCode = "";
         resetError.textContent = "";
       });
 
-      window.addEventListener("focus", resetIfNewDay);
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) resetIfNewDay();
+      function handleExternalAction(action, dropKey, snoozeMinutes) {
+        if (!DROPS[dropKey]) return;
+        if (action === "log") {
+          logDrop(dropKey);
+        } else if (action === "snooze") {
+          snoozeDrop(dropKey, snoozeMinutes);
+        }
+      }
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.addEventListener("message", event => {
+          const msg = event.data;
+          if (msg && msg.type === "notification-action") {
+            handleExternalAction(msg.action, msg.drop, msg.snoozeMinutes);
+          }
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const urlAction = params.get("notifAction");
+      const urlDrop = params.get("drop");
+      if (urlAction && urlDrop) {
+        handleExternalAction(urlAction, urlDrop);
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete("notifAction");
+        cleanUrl.searchParams.delete("drop");
+        window.history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      }
+
+      window.addEventListener("focus", () => {
+        resetIfNewDay();
+        checkReminders();
       });
-      window.setInterval(resetIfNewDay, 60_000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          resetIfNewDay();
+          checkReminders();
+        }
+      });
+      window.setInterval(checkReminders, 30_000);
 
       randomizeTitleGradient();
       render();
+      checkReminders();
 
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         window.addEventListener("load", () => {
