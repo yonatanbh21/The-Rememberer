@@ -50,7 +50,7 @@
     }
     main { width: min(100% - 32px, 480px); margin: 0 auto; padding: 48px 0; }
     header { display: grid; justify-items: center; gap: 10px; margin-bottom: 28px; text-align: center; }
-    h1, #today-date {
+    h1 {
       margin: 0;
       color: #fff;
       background-image: var(--accent-gradient);
@@ -77,15 +77,10 @@
       filter: brightness(1.12) saturate(.85);
     }
     h1 {
-      font-size: clamp(37px, 11vw, 58px);
+      font-size: clamp(38px, 12vw, 64px);
       font-weight: 750;
       letter-spacing: -.055em;
       line-height: 1.05;
-    }
-    #today-date {
-      font-size: clamp(26px, 7.5vw, 40px);
-      font-weight: 700;
-      line-height: 1.1;
     }
     .drop-list { display: grid; gap: 12px; }
     .drop-card {
@@ -214,17 +209,12 @@
     @media (max-width: 520px) {
       main { padding-top: 32px; }
     }
-    @media (max-width: 360px) {
-      h1 { font-size: 36px; }
-      #today-date { font-size: 23px; }
-    }
   </style>
 </head>
 <body>
   <main>
     <header>
       <h1>The Rememberer</h1>
-      <p id="today-date"></p>
     </header>
     <section class="drop-list" aria-label="Daily eye drop log">
       <article class="drop-card">
@@ -271,7 +261,6 @@
       "use strict";
 
       const STORAGE_KEY = "rememberer.eye-drops.daily.v1";
-      const dateElement = document.getElementById("today-date");
       const notice = document.getElementById("notice");
       const resetDialog = document.getElementById("reset-dialog");
       const resetForm = document.getElementById("reset-form");
@@ -329,12 +318,6 @@
         return String(Math.floor(Math.random() * 10_000)).padStart(4, "0");
       }
 
-      function formattedDate() {
-        const [year, month, day] = state.date.split("-").map(Number);
-        return new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" })
-          .format(new Date(year, month - 1, day));
-      }
-
       function formattedTime(timestamp) {
         return new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
           .format(new Date(timestamp));
@@ -348,7 +331,6 @@
       }
 
       function render() {
-        dateElement.textContent = formattedDate();
         for (const drop of ["artificialTears", "fml"]) {
           const list = document.getElementById(`${drop}-log`);
           const count = document.getElementById(`${drop}-count`);
